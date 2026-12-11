@@ -85,8 +85,11 @@ function construirHTML(opts: {
   items: ReciboItem[];
   total: number;
   metodo: MetodoPago | null;
+  /** Lo que se anotó en la orden (rayones, objetos, pedidos del cliente…). */
+  observaciones?: string | null;
 }): string {
   const { numero, fecha, fechaLabel, horaSalida, lineaRef, items, total, metodo } = opts;
+  const obs = opts.observaciones?.trim();
 
   const filas = items
     .map(
@@ -121,6 +124,13 @@ function construirHTML(opts: {
     <div class="sep"></div>
     <div class="row total bold"><span>TOTAL</span><span class="r">${formatCOP(total)}</span></div>
     ${lineaPago}
+    ${
+      obs
+        ? `<div class="sep"></div>
+    <div class="bold">OBSERVACIONES</div>
+    <div class="small" style="white-space: pre-wrap; word-break: break-word;">${esc(obs)}</div>`
+        : ""
+    }
 `,
   );
 }
@@ -201,6 +211,7 @@ export function imprimirReciboOrden(opts: {
       items: opts.items,
       total: Number(opts.orden.total),
       metodo: opts.orden.metodo_pago,
+      observaciones: opts.orden.observaciones,
     }),
   );
 }
