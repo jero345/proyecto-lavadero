@@ -323,7 +323,7 @@ export default function Dashboard() {
       {/* Recordatorio: órdenes sin cobrar */}
       {pendientesCobro.length > 0 && (
         <Link
-          to="/ordenes"
+          to="/pagos-pendientes"
           className="flex items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900 transition-colors hover:bg-amber-100"
         >
           <div className="flex items-center gap-3">

@@ -12,6 +12,7 @@ import {
   PiggyBank,
   Contact,
   Sparkles,
+  BellRing,
   type LucideIcon,
 } from "lucide-react";
 
@@ -35,6 +36,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, roles: TODOS, color: "bg-blue-100 text-blue-600" },
   { to: "/pos", label: "Nueva Orden", icon: PlusCircle, roles: TODOS, color: "bg-indigo-100 text-indigo-600" },
   { to: "/ordenes", label: "Órdenes", icon: ClipboardList, roles: TODOS, color: "bg-sky-100 text-sky-600" },
+  { to: "/pagos-pendientes", label: "Pagos pendientes", icon: BellRing, roles: TODOS, color: "bg-red-100 text-red-600" },
   { to: "/caja", label: "Caja", icon: Wallet, roles: STAFF, color: "bg-emerald-100 text-emerald-600" },
   { to: "/cierres", label: "Cierres de caja", icon: History, roles: STAFF, color: "bg-lime-100 text-lime-600" },
   { to: "/movimientos", label: "Movimientos", icon: ArrowLeftRight, roles: STAFF, color: "bg-teal-100 text-teal-600" },

@@ -21,6 +21,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { linkLlamada, linkWhatsApp } from "@/lib/contacto";
+import {
+  mensajeEnProceso,
+  mensajeEntregado,
+  mensajeListo,
+  mensajeRecordatorioPago,
+} from "@/lib/mensajes-whatsapp";
 import { supabase } from "@/lib/supabase";
 import type { OrdenConEmpleado } from "@/hooks/queries";
 
@@ -28,37 +34,24 @@ import type { OrdenConEmpleado } from "@/hooks/queries";
 // Vive aquí y no en una página porque lo usan el Dashboard (tarjetas) y
 // Órdenes (tabla).
 
-/** Nombre comercial que ve el cliente en los mensajes. */
-const NEGOCIO = "TODO EN 1 AUTOMOTRIZ";
-
 /**
  * Mensajes listos para enviar por WhatsApp, el más probable de primero. El aviso
  * de "ya está listo" está SIEMPRE disponible, aunque la orden no se haya
- * cobrado: primero se avisa, después se cobra. El texto se puede editar en
- * WhatsApp antes de enviarlo.
+ * cobrado: primero se avisa, después se cobra. Si la orden sigue sin pagar, se
+ * ofrece también el recordatorio de pago.
  */
 function mensajesWhatsApp(o: OrdenConEmpleado) {
-  const saludo = o.cliente_nombre ? `Hola ${o.cliente_nombre}` : "Hola";
-  const vehiculo = o.placa ? ` (${o.placa})` : "";
-  const cabecera = `${saludo}, le escribimos de ${NEGOCIO}.`;
-
-  const listo = {
-    clave: "listo",
-    label: "Listo y pendiente de entrega",
-    texto: `${cabecera} Su vehículo${vehiculo} ya está listo. Puede pasar a recogerlo. Gracias.`,
-  };
-  const proceso = {
-    clave: "proceso",
-    label: "Va en proceso",
-    texto: `${cabecera} Su vehículo${vehiculo} está en proceso de lavado, le avisamos apenas esté listo.`,
-  };
-  const entregado = {
-    clave: "entregado",
-    label: "Entregado",
-    texto: `Para ${NEGOCIO} es muy importante atender bien a nuestros clientes y brindar el mejor servicio posible. ¡Vuelve pronto!`,
+  const listo = { clave: "listo", label: "Listo y pendiente de entrega", texto: mensajeListo(o) };
+  const proceso = { clave: "proceso", label: "Va en proceso", texto: mensajeEnProceso(o) };
+  const entregado = { clave: "entregado", label: "Entregado", texto: mensajeEntregado() };
+  const pago = {
+    clave: "pago",
+    label: "Recordatorio de pago",
+    texto: mensajeRecordatorioPago(o),
   };
 
-  return o.estado === "entregado" ? [entregado, listo] : [listo, proceso, entregado];
+  const lista = o.estado === "entregado" ? [entregado, listo] : [listo, proceso, entregado];
+  return o.metodo_pago == null ? [...lista, pago] : lista;
 }
 
 /**
@@ -128,7 +121,9 @@ export function ContactoCliente({
               className="flex flex-col items-start gap-0.5"
             >
               <span className="font-medium">{m.label}</span>
-              <span className="text-xs text-muted-foreground">{m.texto}</span>
+              <span className="line-clamp-3 whitespace-pre-line text-xs text-muted-foreground">
+                {m.texto}
+              </span>
             </a>
           </DropdownMenuItem>
         ))}

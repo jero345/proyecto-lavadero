@@ -10,6 +10,7 @@ const Login = lazy(() => import("@/pages/Login"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const POS = lazy(() => import("@/pages/POS"));
 const Ordenes = lazy(() => import("@/pages/Ordenes"));
+const PagosPendientes = lazy(() => import("@/pages/PagosPendientes"));
 const Caja = lazy(() => import("@/pages/Caja"));
 const Cierres = lazy(() => import("@/pages/Cierres"));
 const Movimientos = lazy(() => import("@/pages/Movimientos"));
@@ -42,6 +43,7 @@ function App() {
             <Route path="pos" element={<POS />} />
             {/* Operativo: accesible a todos los usuarios con sesión */}
             <Route path="ordenes" element={<Ordenes />} />
+            <Route path="pagos-pendientes" element={<PagosPendientes />} />
             <Route path="clientes" element={<Clientes />} />
             <Route path="servicios" element={<Servicios />} />
             <Route path="nomina" element={<Nomina />} />
